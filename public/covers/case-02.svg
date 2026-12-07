@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A0F14"/>
+      <stop offset="1" stop-color="#101821"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#FFFFFF" stroke-opacity=".04"/>
+    </pattern>
+    <radialGradient id="glow" cx="76%" cy="10%" r="62%">
+      <stop offset="0" stop-color="#2DD4BF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <circle cx="919" cy="188" r="79" fill="none" stroke="#2DD4BF" stroke-opacity="0.60" stroke-width="1"/>
+  <polyline points="638,148 747,132 864,200 983,228" fill="none" stroke="#2DD4BF" stroke-opacity="0.32" stroke-width="2"/>
+  <rect x="786" y="267" width="155" height="130" rx="12" fill="#2DD4BF" fill-opacity="0.09" stroke="#2DD4BF" stroke-opacity="0.20"/>
+  <text x="72" y="84" fill="#5A7186" font-family="ui-monospace, monospace" font-size="16" letter-spacing="4">CASE STUDY</text>
+  <text x="72" y="560" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="96" font-weight="700">02</text>
+  <text x="72" y="620" fill="#A9B8C7" font-family="ui-monospace, monospace" font-size="20" letter-spacing="4">DELIVERY</text>
+  <text x="1128" y="620" text-anchor="end" fill="#5A7186" font-family="ui-monospace, monospace" font-size="16">SIMULATED CASE · loganz</text>
+</svg>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/Hero.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import Timeline from '@/components/Timeline.astro';
+import CaseCard from '@/components/CaseCard.astro';
+import SkillGroup from '@/components/SkillGroup.astro';
+import Contact from '@/components/Contact.astro';
+import { profile } from '@/config/profile';
+import { cases } from '@/data/cases';
+import { ui } from '@/i18n/zh-CN';
+import { homeDescription, homeTitle } from '@/lib/seo';
+
+const casesLead = ui.sections.casesLead.replace('{count}', String(cases.length));
+---
+
+<BaseLayout title={homeTitle} description={homeDescription}>
+  <Hero />
+
+  <section
+    id="experience"
+    class="section border-t border-line-subtle"
+    aria-labelledby="experience-title"
+  >
+    <div class="container-page">
+      <SectionHeading
+        id="experience-title"
+        eyebrow={ui.sections.experienceEyebrow}
+        title={ui.sections.experience}
+        lead={ui.sections.experienceLead}
+      />
+      <div class="mt-10">
+        <Timeline items={profile.experience} />
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="section border-t border-line-subtle" aria-labelledby="cases-title">
+    <div class="container-page">
+      <SectionHeading
+        id="cases-title"
+        eyebrow={ui.sections.casesEyebrow}
+        title={ui.sections.cases}
+        lead={casesLead}
+      />
+      <ul class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          cases.map((item) => (
+            <li class="min-w-0">
+              <CaseCard item={item} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" class="section border-t border-line-subtle" aria-labelledby="skills-title">
+    <div class="container-page">
+      <SectionHeading
+        id="skills-title"
+        eyebrow={ui.sections.skillsEyebrow}
+        title={ui.sections.skills}
+        lead={ui.sections.skillsLead}
+      />
+      <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          profile.skills.map((group) => (
+            <SkillGroup group={group} />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section border-t border-line-subtle" aria-labelledby="contact-title">
+    <div class="container-page">
+      <SectionHeading
+        id="contact-title"
+        eyebrow={ui.sections.contactEyebrow}
+        title={ui.sections.contact}
+        lead={ui.sections.contactLead}
+      />
+      <div class="mt-10">
+        <Contact />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

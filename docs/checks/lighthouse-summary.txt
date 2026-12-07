@@ -1,0 +1,17 @@
+Lighthouse 13.7.0 · 移动端默认节流 · 本地 npm run preview
+环境: Node 20.20.2 · Chrome for Testing 159.0.8154.6 · 2026-12-07
+
+首页 /loganz/
+  Performance    100
+  Accessibility  100
+  SEO            100
+  LCP 0.8 s · CLS 0 · TBT 0 ms
+
+详情页 /loganz/cases/atlas-observability/
+  Performance    100
+  Accessibility  100
+  SEO            100
+  LCP 0.9 s · CLS 0
+
+报告: docs/lighthouse/home-mobile.report.{json,html}
+      docs/lighthouse/case-atlas-mobile.report.{json,html}

@@ -1,0 +1,16 @@
+== run 1 ==
+
+> loganz@1.0.0 seed
+> node scripts/seed-cases.mjs
+
+seed OK: 写入 12 条案例与 12 张封面
+== diff after run 1 ==
+diff1=0
+== run 2 ==
+
+> loganz@1.0.0 seed
+> node scripts/seed-cases.mjs
+
+seed OK: 写入 12 条案例与 12 张封面
+== diff after run 2 ==
+diff2=0

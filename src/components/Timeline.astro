@@ -1,0 +1,54 @@
+---
+import type { Experience } from '@/config/profile';
+import { ui } from '@/i18n/zh-CN';
+import { formatMonth, sortExperience } from '@/lib/sort';
+
+interface Props {
+  items: readonly Experience[];
+}
+
+const { items } = Astro.props;
+const sorted = sortExperience(items);
+
+const typeLabel = (type: Experience['type']): string =>
+  type === 'work' ? ui.sections.work : ui.sections.education;
+---
+
+<ol class="space-y-8 lg:space-y-10">
+  {
+    sorted.map((item) => (
+      <li class="min-w-0 lg:grid lg:grid-cols-[10rem_1fr] lg:gap-8">
+        <div class="flex flex-wrap items-center gap-3 lg:flex-col lg:items-start lg:gap-2 lg:pt-1">
+          <span class="badge">{typeLabel(item.type)}</span>
+          <p class="font-mono text-sm text-muted">
+            <time datetime={item.start}>{formatMonth(item.start)}</time>
+            <span aria-hidden="true"> — </span>
+            {item.end ? (
+              <time datetime={item.end}>{formatMonth(item.end)}</time>
+            ) : (
+              <span>{ui.sections.present}</span>
+            )}
+          </p>
+        </div>
+
+        <div class="relative mt-4 min-w-0 border-l border-line pl-6 lg:mt-0">
+          <span
+            class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full bg-accent"
+            aria-hidden="true"
+          />
+          <h3 class="h3">{item.org}</h3>
+          <p class="mt-1 text-sm font-medium text-accent-soft">{item.role}</p>
+          {item.summary && <p class="mt-2 text-muted">{item.summary}</p>}
+          <ul class="mt-3 space-y-1.5">
+            {item.points.map((point) => (
+              <li class="flex gap-2 text-body">
+                <span class="mt-[0.55em] h-1.5 w-1.5 shrink-0 rounded-full bg-line" aria-hidden="true" />
+                <span class="min-w-0 break-anywhere">{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))
+  }
+</ol>

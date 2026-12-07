@@ -1,0 +1,6 @@
+
+> loganz@1.0.0 seed:check
+> node scripts/seed-cases.mjs --check
+
+seed:check OK: 12 cases, 12 covers
+seed exit=0

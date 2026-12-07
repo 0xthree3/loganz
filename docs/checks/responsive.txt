@@ -1,0 +1,25 @@
+# 响应式 / 可访问性 / 控制台检查
+
+执行时间: 2026-12-07
+环境: Node 20.20.2 / Playwright 1.65.2 / Chrome for Testing 159.0.8154.6
+视口: 375×812、768×1024、1440×900
+
+375: innerWidth=375 scrollWidth=375 ok=true h1=1
+375 menu open: expanded=true hidden=false focus="经历" scroll=375/375
+375 menu escape: expanded=false hidden=true focusReturned=true
+375 menu link: hash=#cases panelHidden=true
+375 text-200%: innerWidth=375 scrollWidth=375 ok=true
+768: innerWidth=768 scrollWidth=768 ok=true h1=1
+1440: innerWidth=1440 scrollWidth=1440 ok=true h1=1
+anchor #experience: headerBottom=73.0 sectionTop=178.0 visible=true
+anchor #cases: headerBottom=73.0 sectionTop=322.5 visible=true
+anchor #skills: headerBottom=73.0 sectionTop=2211.5 visible=true
+anchor #contact: headerBottom=73.0 sectionTop=1084.0 visible=true
+detail: h1=1 h2=7 article=1 scrollBehavior=auto scrollWidth=1440/1440
+no-js: HTTP=200 menuButton=none panelHidden=true footerNavLinks=5
+404: HTTP=200 h1=1 robots=noindex,follow back=/loganz/
+requests: origins=http://127.0.0.1:4321
+console problems: 0
+
+结果: PASS
+

@@ -1,0 +1,49 @@
+== 临时删除 case-01.summary 后构建 ==
+
+> loganz@1.0.0 build
+> npm run check && astro build
+
+
+> loganz@1.0.0 check
+> astro check
+
+14:21:15 [content] Syncing content
+14:21:15 [content] Synced content
+14:21:15 [types] Generated 37ms
+14:21:15 [check] Getting diagnostics for Astro files in /workspace/loganz...
+Result (33 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+14:21:19 [content] Syncing content
+14:21:19 [content] Synced content
+14:21:19 [types] Generated 31ms
+14:21:19 [build] output: "static"
+14:21:19 [build] mode: "static"
+14:21:19 [build] directory: /workspace/loganz/dist/
+14:21:19 [build] Collecting build info...
+14:21:19 [build] ✓ Completed in 69ms.
+14:21:19 [build] Building static entrypoints...
+14:21:20 [vite] ✓ built in 1.32s
+14:21:20 [build] ✓ Completed in 1.35s.
+
+ building client (vite) 
+14:21:20 [vite] transforming...
+14:21:20 [vite] ✓ 1 modules transformed.
+14:21:20 [vite] rendering chunks...
+14:21:20 [vite] ✓ built in 12ms
+
+ generating static routes 
+14:21:20 ▶ src/pages/404.astro
+14:21:20   └─ /404.html (+9ms) 
+[cases] Schema 校验失败: cases.0.summary: Required
+  Location:
+    /workspace/loganz/node_modules/astro/dist/core/build/pipeline.js:221:15
+  Stack trace:
+    at file:///workspace/loganz/dist/chunks/cases_4CA4sF72.mjs:96:9
+    at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+    at async generatePages (file:///workspace/loganz/node_modules/astro/dist/core/build/generate.js:98:21)
+    at async AstroBuilder.build (file:///workspace/loganz/node_modules/astro/dist/core/build/index.js:157:5)
+    at async build (file:///workspace/loganz/node_modules/astro/dist/core/build/index.js:45:3)
+build exit=1

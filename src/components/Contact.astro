@@ -1,0 +1,33 @@
+---
+import { profile } from '@/config/profile';
+import { ui } from '@/i18n/zh-CN';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+---
+
+<div class="rounded-xl border border-line-subtle bg-panel p-6 sm:p-8 lg:p-10">
+  <p class="lead max-w-[36em]">{ui.sections.contactLead}</p>
+
+  <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <a class="btn btn-primary w-full break-anywhere sm:w-auto" href={`mailto:${profile.email}`}>
+      <Icon name="mail" size={18} />
+      {profile.email}
+    </a>
+    <SocialLinks />
+  </div>
+
+  <dl class="mt-8 grid gap-4 border-t border-line-subtle pt-6 sm:grid-cols-2">
+    <div>
+      <dt class="eyebrow">{ui.contact.location}</dt>
+      <dd class="mt-1 text-ink">{profile.location}</dd>
+    </div>
+    <div>
+      <dt class="eyebrow">{ui.contact.email}</dt>
+      <dd class="mt-1 break-anywhere">
+        <a class="text-accent-soft hover:underline" href={`mailto:${profile.email}`}>
+          {profile.email}
+        </a>
+      </dd>
+    </div>
+  </dl>
+</div>

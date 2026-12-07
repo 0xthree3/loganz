@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { ui } from '@/i18n/zh-CN';
+import { notFoundDescription, notFoundTitle } from '@/lib/seo';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout
+  title={notFoundTitle}
+  description={notFoundDescription}
+  noindex
+  canonicalPath="/404.html"
+>
+  <section class="section" aria-labelledby="not-found-title">
+    <div class="container-page">
+      <div class="max-w-xl">
+        <p class="eyebrow">404</p>
+        <h1 id="not-found-title" class="display-1 mt-3">{ui.notFound.title}</h1>
+        <p class="lead mt-4">{ui.notFound.body}</p>
+        <a class="btn btn-primary mt-8 w-full sm:w-auto" href={withBase('/')}>
+          {ui.notFound.back}
+          <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,6 @@
+
+> loganz@1.0.0 check:seo
+> node scripts/check-seo.mjs
+
+check:seo OK: 14 个页面，title/description 唯一，canonical/OG/favicon 正常
+seo exit=0
