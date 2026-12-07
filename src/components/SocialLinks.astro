@@ -19,8 +19,8 @@ const isExternal = (social: Social): boolean => social.href.startsWith('http');
         <a
           href={social.href}
           class:list={[
-            'inline-flex min-h-[44px] items-center gap-2 text-sm text-muted hover:text-accent-soft',
-            compact ? 'gap-1.5' : '',
+            'inline-flex min-h-[44px] items-center text-sm text-muted hover:text-accent-soft',
+            compact ? 'gap-1.5' : 'gap-2',
           ]}
           {...(isExternal(social)
             ? { target: '_blank', rel: 'noopener noreferrer' }

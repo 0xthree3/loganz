@@ -29,7 +29,7 @@ const { title, description, ogType = 'website', noindex = false, canonicalPath }
       canonicalPath={canonicalPath}
     />
   </head>
-  <body class="min-h-dvh bg-night font-sans text-body antialiased">
+  <body id="page-top" class="min-h-dvh bg-night font-sans text-body antialiased">
     <a class="skip-link" href="#main">{ui.a11y.skip}</a>
     <Header />
     <main id="main" tabindex="-1"><slot /></main>

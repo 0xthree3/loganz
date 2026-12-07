@@ -122,7 +122,7 @@ const SCENARIOS = [
     stack: ['Kubernetes', 'GitHub Actions', 'Docker'],
     stackPool: ['Argo CD', 'Helm', 'Terraform'],
     focus: '多环境持续交付与发布自动化',
-    audience: '40 余个微服务的研发团队',
+    audience: '四十余个微服务的研发团队',
     solution: '声明式流水线与灰度发布',
     outcome: '把发布从人工操作变成可回滚的标准流程',
     pain: '发布步骤靠脚本和口头约定、回滚依赖人工',
@@ -130,7 +130,7 @@ const SCENARIOS = [
     constraint: '控制多环境配置漂移',
     capability: '可审计的发布流水线',
     quality: '权限隔离与回滚速度',
-    approach: 'GitOps 与流水线模板化',
+    approach: '流水线模板化与 GitOps 实践',
     beneficiary: '研发与运维团队',
     benefit: '可预测的发布节奏',
     responsibilities: [

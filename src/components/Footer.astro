@@ -29,7 +29,7 @@ const copyright = ui.footer.copyright
             navItems.map((item) => (
               <li>
                 <a
-                  class="inline-flex min-h-[44px] items-center text-sm text-muted hover:text-accent-soft"
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-sm text-muted hover:text-accent-soft sm:justify-start"
                   href={item.href}
                 >
                   {item.label}
@@ -57,7 +57,7 @@ const copyright = ui.footer.copyright
     </div>
 
     <a
-      href={withBase('/#top')}
+      href="#page-top"
       class="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-muted hover:text-accent-soft"
     >
       <span class="rotate-[-90deg]"><Icon name="arrow-right" size={16} /></span>

@@ -55,7 +55,7 @@ npm run preview    # http://localhost:4321/loganz/
 | `npm run check:content` | 扫描手机号/身份证/银行卡/非白名单外链/凭据/真实机构 |
 | `npm run check:links` | 构建后检查内部路由、静态资源、锚点、外链白名单 |
 | `npm run check:seo` | 构建后检查 title/description 唯一、canonical/OG/favicon/单 h1/lang |
-| `npm run verify` | `seed:check` + `check:content` + `build` + `check:links` + `check:seo` |
+| `npm run verify` | `seed:check` + `build` + `check:content` + `check:links` + `check:seo` |
 
 ## 案例数据与重新生成
 
@@ -100,7 +100,7 @@ git diff --exit-code -- src/data/cases.generated.json public/covers
 > 首个提交后，后续 CI 即可自动执行；启用后的 `.github/workflows/deploy.yml` 与 `docs/pages-workflow.yml` 内容一致，不要同时维护两份。
 
 1. 仓库 **Settings → Pages → Source** 选择 **GitHub Actions**。
-2. 工作流启用后，推送 `main` 会依次执行：`npm ci` → `seed:check` → `check:content` → `build` → `check:links` → `check:seo` → 上传并部署 `dist/`。
+2. 工作流启用后，推送 `main` 会依次执行：`npm ci` → `seed:check` → `build` → `check:content` → `check:links` → `check:seo` → 上传并部署 `dist/`。
 3. PR 只构建校验，不部署（`deploy` job 带 `if` 条件）。
 4. 站点预期地址：`https://0xthree3.github.io/loganz/`；404 为 `dist/404.html`。
 

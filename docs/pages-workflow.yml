@@ -30,8 +30,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run seed:check
-      - run: npm run check:content
       - run: npm run build
+      - run: npm run check:content
       - run: npm run check:links
       - run: npm run check:seo
       - uses: actions/configure-pages@v5

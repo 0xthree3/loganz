@@ -6,9 +6,7 @@ import SocialLinks from './SocialLinks.astro';
 ---
 
 <div class="rounded-xl border border-line-subtle bg-panel p-6 sm:p-8 lg:p-10">
-  <p class="lead max-w-[36em]">{ui.sections.contactLead}</p>
-
-  <div class="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
     <a class="btn btn-primary w-full break-anywhere sm:w-auto" href={`mailto:${profile.email}`}>
       <Icon name="mail" size={18} />
       {profile.email}
@@ -24,7 +22,10 @@ import SocialLinks from './SocialLinks.astro';
     <div>
       <dt class="eyebrow">{ui.contact.email}</dt>
       <dd class="mt-1 break-anywhere">
-        <a class="text-accent-soft hover:underline" href={`mailto:${profile.email}`}>
+        <a
+          class="inline-flex min-h-[44px] items-center text-accent-soft hover:underline"
+          href={`mailto:${profile.email}`}
+        >
           {profile.email}
         </a>
       </dd>

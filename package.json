@@ -18,7 +18,7 @@
     "check:content": "node scripts/check-content.mjs",
     "check:links": "node scripts/check-links.mjs",
     "check:seo": "node scripts/check-seo.mjs",
-    "verify": "npm run seed:check && npm run check:content && npm run build && npm run check:links && npm run check:seo"
+    "verify": "npm run seed:check && npm run build && npm run check:content && npm run check:links && npm run check:seo"
   },
   "dependencies": {
     "astro": "5.18.2",
