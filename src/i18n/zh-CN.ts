@@ -1,0 +1,95 @@
+// UI 固定文案的唯一来源。数据字段（姓名、项目、技能）不在此文件。
+// 未来新增语言：复制为 en-US.ts，并引入路由前缀与切换 UI；本期仅中文。
+export const ui = {
+  locale: 'zh-CN',
+  nav: {
+    experience: '经历',
+    cases: '案例',
+    skills: '技能',
+    contact: '联系',
+    resume: '下载简历',
+    menuOpen: '打开导航菜单',
+    menuClose: '关闭导航菜单',
+    primary: '主导航',
+    mobile: '移动导航',
+    footerNav: '站点导航',
+  },
+  a11y: {
+    skip: '跳到主要内容',
+    external: '（新窗口打开）',
+    home: '首页',
+    backToTop: '回到顶部',
+  },
+  hero: {
+    eyebrow: '个人作品集 · 在线简历',
+    viewCases: '查看案例',
+    downloadResume: '下载简历',
+    socials: '社交链接',
+    locationPrefix: '常驻',
+  },
+  sections: {
+    experience: '经历',
+    experienceEyebrow: 'WORK & EDUCATION',
+    experienceLead: '按结束时间倒序排列，工作与教育经历统一呈现。',
+    cases: '案例',
+    casesEyebrow: 'SELECTED WORK',
+    casesLead: '共 {count} 个案例 · 以下为演示用途的模拟数据。',
+    skills: '技能',
+    skillsEyebrow: 'CAPABILITIES',
+    skillsLead: '按方向分组的技术栈，不使用熟练度评分。',
+    contact: '联系',
+    contactEyebrow: 'GET IN TOUCH',
+    contactLead: '欢迎通过邮件或社交主页联系我，工作日通常会在 24 小时内回复。',
+    work: '工作',
+    education: '教育',
+    simulated: '本站案例为演示用途的模拟数据。',
+    present: '至今',
+  },
+  caseCard: {
+    year: '年份',
+    role: '角色',
+    tags: '标签',
+    openLabel: '查看案例详情：',
+  },
+  detail: {
+    back: '返回案例列表',
+    background: '背景',
+    responsibilities: '职责',
+    stack: '技术栈',
+    highlights: '关键结果',
+    links: '相关链接',
+    simulatedLink: '模拟链接，指向 example.com，仅用于演示。',
+    linkLabel: '查看项目链接（模拟）',
+    contact: '联系我',
+    metaSeparator: ' · ',
+  },
+  contact: {
+    email: '邮箱',
+    github: 'GitHub',
+    linkedin: 'LinkedIn',
+    location: '所在地',
+  },
+  footer: {
+    simulated: '本站案例为演示用途的模拟数据。',
+    copyright: '© {year} {name} · {handle}',
+    builtWith: 'Astro + Tailwind 构建 · 纯静态部署于 GitHub Pages',
+  },
+  notFound: {
+    title: '页面未找到',
+    body: '你访问的页面不存在或已被移动。',
+    back: '返回首页',
+    description:
+      '你访问的页面不存在或已被移动。请返回首页，继续浏览林知远的在线简历、工作经历、12 个模拟案例、技能栈、联系方式与工程实践，了解全栈开发与运维经验。',
+  },
+  seo: {
+    homeTitle: '在线简历 | {name} · {title}',
+    pageTitle: '{page} | {name} · {title}',
+    notFoundTitle: '页面未找到 | {name} · {title}',
+    homeDescription:
+      '林知远，全栈开发 & 运维工程师，专注可观测性、自动化交付与性能优化。浏览工作经历、12 个模拟案例、技能栈与联系方式，了解我的工程实践与技术判断。',
+    caseDescription: '《{title}》{summary}模拟案例，角色：{role}，{year} 年。',
+    ogAlt: '深色科技风格的 loganz 在线简历站点横幅',
+  },
+} as const;
+
+export type Dictionary = typeof ui;

@@ -1,0 +1,69 @@
+---
+import { profile } from '@/config/profile';
+import { ui } from '@/i18n/zh-CN';
+import { withBase } from '@/lib/url';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+---
+
+<section
+  id="top"
+  class="hero-surface relative overflow-hidden border-b border-line-subtle"
+  aria-labelledby="hero-title"
+>
+  <div
+    class="container-page grid gap-12 py-16 lg:min-h-[calc(100dvh-var(--header-h))] lg:grid-cols-12 lg:items-center lg:py-20"
+  >
+    <div class="min-w-0 lg:col-span-7">
+      <p class="eyebrow">{ui.hero.eyebrow}</p>
+      <h1 id="hero-title" class="display-1 mt-4">{profile.name}</h1>
+      <p class="mt-3 text-xl font-semibold text-accent-soft sm:text-2xl">{profile.title}</p>
+      <p class="lead mt-5 max-w-[36em]">{profile.tagline}</p>
+      <p class="mt-4 flex items-center gap-2 text-sm text-muted">
+        <Icon name="location" size={16} />
+        <span>{ui.hero.locationPrefix} {profile.location}</span>
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a class="btn btn-primary w-full sm:w-auto" href={withBase('/#cases')}>
+          {ui.hero.viewCases}
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a
+          class="btn btn-secondary w-full sm:w-auto"
+          href={withBase(profile.resumeUrl)}
+          download="lin-zhiyuan-resume.pdf"
+        >
+          {ui.hero.downloadResume}
+          <Icon name="download" size={18} />
+        </a>
+      </div>
+
+      <div class="mt-8">
+        <SocialLinks />
+      </div>
+    </div>
+
+    <div class="hidden min-w-0 lg:col-span-5 lg:block" aria-hidden="true">
+      <div class="rounded-xl border border-line-subtle bg-panel p-0">
+        <div class="flex items-center gap-2 border-b border-line-subtle px-4 py-3">
+          <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-line"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-line-subtle"></span>
+          <span class="ml-auto font-mono text-xs tracking-[0.12em] text-muted">
+            loganz / deploy
+          </span>
+        </div>
+        <pre
+          class="overflow-x-auto p-5 font-mono text-[13px] leading-7 text-muted"
+        ><code><span class="text-accent">$</span> deploy --env prod --region cn-east
+<span class="text-accent">✓</span> build            1.8s
+<span class="text-accent">✓</span> type check       passed
+<span class="text-accent">✓</span> cases seeded     12 / 12
+<span class="text-accent">✓</span> covers           12 local svg
+<span class="text-accent">✓</span> third-party req  0
+<span class="text-accent-soft">→</span> ready at /loganz/</code></pre>
+      </div>
+    </div>
+  </div>
+</section>

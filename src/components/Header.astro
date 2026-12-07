@@ -1,0 +1,159 @@
+---
+import { profile } from '@/config/profile';
+import { ui } from '@/i18n/zh-CN';
+import { withBase } from '@/lib/url';
+import Icon from './Icon.astro';
+
+const navItems = [
+  { href: withBase('/#experience'), label: ui.nav.experience },
+  { href: withBase('/#cases'), label: ui.nav.cases },
+  { href: withBase('/#skills'), label: ui.nav.skills },
+  { href: withBase('/#contact'), label: ui.nav.contact },
+];
+---
+
+<header class="site-header sticky top-0 z-50 border-b border-line-subtle">
+  <div
+    class="container-page flex min-h-16 flex-wrap items-center justify-between gap-x-3 gap-y-2 py-2 lg:h-[72px] lg:flex-nowrap lg:py-0"
+  >
+    <a
+      href={withBase('/')}
+      class="flex min-h-[44px] items-baseline gap-2 rounded-sm"
+      aria-label={`${profile.name} ${profile.handle} · ${ui.a11y.home}`}
+    >
+      <span class="font-semibold tracking-tight text-ink">{profile.name}</span>
+      <span class="hidden font-mono text-xs uppercase tracking-[0.18em] text-muted sm:inline">
+        {profile.handle}
+      </span>
+    </a>
+
+    <nav aria-label={ui.nav.primary} class="hidden lg:flex lg:items-center">
+      <ul class="flex items-center gap-1">
+        {
+          navItems.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2">
+      <a
+        href={withBase(profile.resumeUrl)}
+        download="lin-zhiyuan-resume.pdf"
+        class="btn btn-secondary min-h-[44px] px-3 text-sm hover:text-accent-soft lg:px-4"
+      >
+        <Icon name="download" size={16} />
+        <span>{ui.nav.resume}</span>
+      </a>
+      <button
+        type="button"
+        hidden
+        data-menu-button
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label={ui.nav.menuOpen}
+        data-open-label={ui.nav.menuOpen}
+        data-close-label={ui.nav.menuClose}
+        class="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-line text-ink hover:border-accent hover:text-accent-soft lg:hidden"
+      >
+        <span data-icon-open><Icon name="menu" size={20} /></span>
+        <span data-icon-close><Icon name="close" size={20} /></span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    hidden
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--header-h)-1rem)] overflow-y-auto border-b border-line-subtle bg-night lg:hidden"
+  >
+    <nav aria-label={ui.nav.mobile} class="container-page py-3">
+      <ul class="flex flex-col">
+        {
+          navItems.map((item) => (
+            <li>
+              <a class="mobile-link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            class="mobile-link gap-2 text-accent-soft"
+            href={withBase(profile.resumeUrl)}
+            download="lin-zhiyuan-resume.pdf"
+          >
+            <Icon name="download" size={18} />
+            {ui.nav.resume}
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  [data-menu-button][aria-expanded='true'] [data-icon-open] {
+    display: none;
+  }
+
+  [data-menu-button][aria-expanded='false'] [data-icon-close] {
+    display: none;
+  }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const panel = document.getElementById('mobile-menu');
+
+  if (button && panel) {
+    button.hidden = false;
+
+    const header = button.closest('header');
+    const syncHeaderHeight = (): void => {
+      if (!header) return;
+      document.documentElement.style.setProperty(
+        '--header-h',
+        `${header.getBoundingClientRect().height}px`,
+      );
+    };
+    syncHeaderHeight();
+    if (header && typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncHeaderHeight).observe(header);
+    }
+
+    const setOpen = (open: boolean, restoreFocus = false): void => {
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      const nextLabel = open ? button.dataset.closeLabel : button.dataset.openLabel;
+      if (nextLabel) button.setAttribute('aria-label', nextLabel);
+      if (open) {
+        panel.querySelector<HTMLAnchorElement>('a')?.focus();
+      } else if (restoreFocus) {
+        button.focus();
+      }
+    };
+
+    button.addEventListener('click', () => setOpen(panel.hidden));
+
+    panel.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hidden) setOpen(false, true);
+    });
+
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    desktop.addEventListener('change', (event) => {
+      if (event.matches) setOpen(false);
+    });
+  }
+</script>

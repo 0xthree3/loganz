@@ -1,0 +1,82 @@
+
+> loganz@1.0.0 verify
+> npm run seed:check && npm run check:content && npm run build && npm run check:links && npm run check:seo
+
+
+> loganz@1.0.0 seed:check
+> node scripts/seed-cases.mjs --check
+
+seed:check OK: 12 cases, 12 covers
+
+> loganz@1.0.0 check:content
+> node scripts/check-content.mjs
+
+check:content OK: 扫描 29 个文件，无敏感信息/非白名单外链
+
+> loganz@1.0.0 build
+> npm run check && astro build
+
+
+> loganz@1.0.0 check
+> astro check
+
+14:20:45 [content] Syncing content
+14:20:45 [content] Synced content
+14:20:45 [types] Generated 34ms
+14:20:45 [check] Getting diagnostics for Astro files in /workspace/loganz...
+Result (33 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+14:20:50 [content] Syncing content
+14:20:50 [content] Synced content
+14:20:50 [types] Generated 37ms
+14:20:50 [build] output: "static"
+14:20:50 [build] mode: "static"
+14:20:50 [build] directory: /workspace/loganz/dist/
+14:20:50 [build] Collecting build info...
+14:20:50 [build] ✓ Completed in 77ms.
+14:20:50 [build] Building static entrypoints...
+14:20:51 [vite] ✓ built in 1.35s
+14:20:51 [build] ✓ Completed in 1.38s.
+
+ building client (vite) 
+14:20:51 [vite] transforming...
+14:20:51 [vite] ✓ 1 modules transformed.
+14:20:51 [vite] rendering chunks...
+14:20:51 [vite] ✓ built in 15ms
+
+ generating static routes 
+14:20:51 ▶ src/pages/404.astro
+14:20:51   └─ /404.html (+9ms) 
+14:20:51 ▶ src/pages/cases/[slug].astro
+14:20:51   ├─ /cases/atlas-observability/index.html (+4ms) 
+14:20:51   ├─ /cases/harbor-delivery/index.html (+3ms) 
+14:20:51   ├─ /cases/nova-design-system/index.html (+2ms) 
+14:20:51   ├─ /cases/pulse-dashboard/index.html (+3ms) 
+14:20:51   ├─ /cases/ledger-core/index.html (+2ms) 
+14:20:51   ├─ /cases/beacon-alerting/index.html (+2ms) 
+14:20:51   ├─ /cases/flow-orchestrator/index.html (+2ms) 
+14:20:51   ├─ /cases/cache-proxy/index.html (+2ms) 
+14:20:51   ├─ /cases/tenant-portal/index.html (+3ms) 
+14:20:51   ├─ /cases/data-warehouse/index.html (+3ms) 
+14:20:51   ├─ /cases/secure-gateway/index.html (+2ms) 
+14:20:51   └─ /cases/release-radar/index.html (+2ms) 
+14:20:51 ▶ src/pages/index.astro
+14:20:51   └─ /index.html (+5ms) 
+14:20:51 ✓ Completed in 55ms.
+
+14:20:51 [build] 14 page(s) built in 1.54s
+14:20:51 [build] Complete!
+
+> loganz@1.0.0 check:links
+> node scripts/check-links.mjs
+
+check:links OK: 14 个页面，34 个内部链接，4 个外链域名
+
+> loganz@1.0.0 check:seo
+> node scripts/check-seo.mjs
+
+check:seo OK: 14 个页面，title/description 唯一，canonical/OG/favicon 正常
+verify exit=0

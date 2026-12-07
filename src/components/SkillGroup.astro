@@ -1,0 +1,23 @@
+---
+import type { SkillGroup } from '@/config/profile';
+
+interface Props {
+  group: SkillGroup;
+}
+
+const { group } = Astro.props;
+const titleId = `skill-${group.id}`;
+---
+
+<div class="rounded-xl border border-line-subtle bg-panel p-5" aria-labelledby={titleId}>
+  <h3 id={titleId} class="h3">{group.title}</h3>
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {
+      group.items.map((item) => (
+        <li>
+          <span class="tag">{item}</span>
+        </li>
+      ))
+    }
+  </ul>
+</div>

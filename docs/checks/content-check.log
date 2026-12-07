@@ -1,0 +1,6 @@
+
+> loganz@1.0.0 check:content
+> node scripts/check-content.mjs
+
+check:content OK: 扫描 29 个文件，无敏感信息/非白名单外链
+content exit=0

@@ -1,0 +1,6 @@
+
+> loganz@1.0.0 check:links
+> node scripts/check-links.mjs
+
+check:links OK: 14 个页面，34 个内部链接，4 个外链域名
+links exit=0

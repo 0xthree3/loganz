@@ -1,0 +1,36 @@
+---
+import { profile, type Social } from '@/config/profile';
+import { ui } from '@/i18n/zh-CN';
+import Icon from './Icon.astro';
+
+interface Props {
+  socials?: readonly Social[];
+  compact?: boolean;
+}
+
+const { socials = profile.socials, compact = false } = Astro.props;
+const isExternal = (social: Social): boolean => social.href.startsWith('http');
+---
+
+<ul class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label={ui.hero.socials}>
+  {
+    socials.map((social) => (
+      <li>
+        <a
+          href={social.href}
+          class:list={[
+            'inline-flex min-h-[44px] items-center text-sm text-muted hover:text-accent-soft',
+            compact ? 'gap-1.5' : 'gap-2',
+          ]}
+          {...(isExternal(social)
+            ? { target: '_blank', rel: 'noopener noreferrer' }
+            : {})}
+        >
+          <Icon name={social.icon} size={18} />
+          <span class="break-anywhere">{social.label}</span>
+          {isExternal(social) && <span class="sr-only">{ui.a11y.external}</span>}
+        </a>
+      </li>
+    ))
+  }
+</ul>

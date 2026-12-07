@@ -1,0 +1,67 @@
+---
+import { profile } from '@/config/profile';
+import { ui } from '@/i18n/zh-CN';
+import { withBase } from '@/lib/url';
+import SocialLinks from './SocialLinks.astro';
+import Icon from './Icon.astro';
+
+const navItems = [
+  { href: withBase('/#top'), label: ui.a11y.home },
+  { href: withBase('/#experience'), label: ui.nav.experience },
+  { href: withBase('/#cases'), label: ui.nav.cases },
+  { href: withBase('/#skills'), label: ui.nav.skills },
+  { href: withBase('/#contact'), label: ui.nav.contact },
+];
+
+const copyright = ui.footer.copyright
+  .replace('{year}', String(profile.copyrightYear))
+  .replace('{name}', profile.name)
+  .replace('{handle}', profile.handle);
+---
+
+<footer class="border-t border-line-subtle bg-panel-2">
+  <div class="container-page space-y-6 py-10">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+      <nav aria-label={ui.nav.footerNav}>
+        <h2 class="eyebrow">{ui.nav.footerNav}</h2>
+        <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-sm text-muted hover:text-accent-soft sm:justify-start"
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div>
+        <h2 class="eyebrow">{ui.hero.socials}</h2>
+        <div class="mt-2">
+          <SocialLinks compact />
+        </div>
+      </div>
+    </div>
+
+    <p class="rounded-lg border border-line-subtle bg-panel px-4 py-3 text-sm text-muted">
+      {ui.footer.simulated}
+    </p>
+
+    <div class="flex flex-col gap-1 border-t border-line-subtle pt-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+      <p>{copyright}</p>
+      <p>{ui.footer.builtWith}</p>
+    </div>
+
+    <a
+      href="#page-top"
+      class="inline-flex min-h-[44px] items-center gap-1.5 text-sm text-muted hover:text-accent-soft"
+    >
+      <span class="rotate-[-90deg]"><Icon name="arrow-right" size={16} /></span>
+      {ui.a11y.backToTop}
+    </a>
+  </div>
+</footer>

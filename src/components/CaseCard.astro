@@ -1,0 +1,56 @@
+---
+import type { CaseItem } from '@/data/cases';
+import { ui } from '@/i18n/zh-CN';
+import { withBase } from '@/lib/url';
+
+interface Props {
+  item: CaseItem;
+}
+
+const { item } = Astro.props;
+---
+
+<article class="case-card group">
+  <img
+    src={withBase(item.cover)}
+    alt=""
+    aria-hidden="true"
+    width="1200"
+    height="675"
+    loading="lazy"
+    decoding="async"
+    class="aspect-[16/9] w-full border-b border-line-subtle object-cover"
+  />
+  <div class="flex min-w-0 flex-1 flex-col p-5">
+    <dl class="flex items-center justify-between gap-3 text-xs text-muted">
+      <div class="flex items-center gap-1.5">
+        <dt class="sr-only">{ui.caseCard.role}</dt>
+        <dd class="font-mono uppercase tracking-[0.12em]">{item.role}</dd>
+      </div>
+      <div>
+        <dt class="sr-only">{ui.caseCard.year}</dt>
+        <dd>
+          <time datetime={String(item.year)} class="font-mono">{item.year}</time>
+        </dd>
+      </div>
+    </dl>
+
+    <h3 class="h3 mt-3">
+      <a class="card-link text-ink group-hover:text-accent-soft" href={withBase(`/cases/${item.slug}/`)}>
+        {item.title}
+      </a>
+    </h3>
+
+    <p class="mt-2 line-clamp-3 text-sm text-body">{item.summary}</p>
+
+    <ul class="mt-4 flex flex-wrap gap-2" aria-label={ui.caseCard.tags}>
+      {
+        item.tags.map((tag) => (
+          <li>
+            <span class="tag">{tag}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</article>
